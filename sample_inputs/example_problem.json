@@ -1,0 +1,5 @@
+{
+  "title": "Two Sum II (Sorted Array) - Pointer Logic Bug",
+  "problem_statement": "Given a 1-indexed array of integers numbers that is already sorted in non-decreasing order, find two numbers such that they add up to a specific target number.\n\nInput Format:\nFirst line: two integers n and target\nSecond line: n space-separated sorted integers\n\nOutput Format:\nTwo 1-based indices (index1, index2) separated by a space where index1 < index2.",
+  "buggy_code": "# Buggy Two Sum II (Off-by-one / 0-based vs 1-based index bug)\nn, target = map(int, input().split())\nnums = list(map(int, input().split()))\n\nleft = 0\nright = n - 1\n\nfound = False\nwhile left < right:\n    s = nums[left] + nums[right]\n    if s == target:\n        # BUG: The problem requires 1-based indices, but this outputs 0-based indices!\n        print(f\"{left} {right}\")\n        found = True\n        break\n    elif s < target:\n        left += 1\n    else:\n        right -= 1\n\nif not found:\n    print(\"-1 -1\")\n"
+}

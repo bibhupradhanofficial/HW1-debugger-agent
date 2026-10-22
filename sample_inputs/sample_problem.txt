@@ -1,0 +1,8 @@
+Given an integer array nums and an integer k, return the maximum sum of a non-empty subarray of size at most k.
+
+Input Format:
+First line: two integers n and k
+Second line: n space-separated integers representing nums
+
+Output Format:
+Single integer representing the maximum subarray sum.
